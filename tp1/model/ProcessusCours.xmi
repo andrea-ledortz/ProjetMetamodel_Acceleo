@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LDP:Processus
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:LDP="http://LDP/1.0">
+
+  <!-- ================= INTRO ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a0"
+             name="IntroGenerale"
+             suivante="a1">
+
+    <action xsi:type="LDP:Initialisation"
+            xmi:id="message"
+            variableName="message"
+            initialValue="Debut du processus"
+            type="String"/>
+
+    <action xsi:type="LDP:Instantiation"
+            xmi:id="log"
+            variableName="log"
+            className="Logger"/>
+
+  </activites>
+
+  <!-- ================= COURS META ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a1"
+             name="CoursMetaModelisation"
+             precedente="a0"
+             suivante="a2"/>
+
+  <!-- ================= FOURCHE ================= -->
+  <activites xsi:type="LDP:Fourche"
+             xmi:id="a2"
+             name="FourcheParallele"
+             precedente="a1"
+             suivante="a3 a4 a5"/>
+
+  <!-- ================= BRANCHE 1 ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a3"
+             name="TPKermeta"
+             precedente="a2"
+             suivante="a6"/>
+
+  <!-- ================= BRANCHE 2 ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a4"
+             name="CoursXText"
+             precedente="a2"
+             suivante="a7"/>
+
+  <!-- ================= BRANCHE 3 ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a5"
+             name="CoursSysML"
+             precedente="a2"
+             suivante="a8"/>
+
+  <!-- ================= CONTINUATIONS ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a6"
+             name="CoursTransfo1"
+             precedente="a3"
+             suivante="a9"/>
+
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a7"
+             name="TPXText"
+             precedente="a4"
+             suivante="a9"/>
+
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a8"
+             name="TDSysML"
+             precedente="a5"
+             suivante="a9"/>
+
+  <!-- ================= JONCTION ================= -->
+  <activites xsi:type="LDP:Jonction"
+             xmi:id="a9"
+             name="JonctionFinale"
+             precedente="a6 a7 a8"
+             suivante="a10"/>
+
+  <!-- ================= PROJET ================= -->
+  <activites xsi:type="LDP:Activite"
+             xmi:id="a10"
+             name="Projet"
+             precedente="a9"/>
+
+  <!-- ================= DEBUT / FIN ================= -->
+
+  <debut xsi:type="LDP:Debut" reference="a0"/>
+  <fin xsi:type="LDP:Fin" reference="a10"/>
+
+</LDP:Processus>

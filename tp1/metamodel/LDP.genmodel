@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<genmodel:GenModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    xmlns:genmodel="http://www.eclipse.org/emf/2002/GenModel" modelDirectory="/tp1/src" modelPluginID="tp1" modelName="LDP" rootExtendsClass="org.eclipse.emf.ecore.impl.MinimalEObjectImpl$Container"
+    importerID="org.eclipse.emf.importer.ecore" complianceLevel="17.0" copyrightFields="false"
+    operationReflection="true" importOrganizing="true">
+  <foreignModel>LDP.ecore</foreignModel>
+  <genPackages prefix="LDP" disposableProviderFactory="true" ecorePackage="LDP.ecore#/">
+    <genEnums typeSafeEnumCompatible="false" ecoreEnum="LDP.ecore#//TypePrimitive">
+      <genEnumLiterals ecoreEnumLiteral="LDP.ecore#//TypePrimitive/Boolean"/>
+      <genEnumLiterals ecoreEnumLiteral="LDP.ecore#//TypePrimitive/Int"/>
+      <genEnumLiterals ecoreEnumLiteral="LDP.ecore#//TypePrimitive/String"/>
+      <genEnumLiterals ecoreEnumLiteral="LDP.ecore#//TypePrimitive/Float"/>
+      <genEnumLiterals ecoreEnumLiteral="LDP.ecore#//TypePrimitive/Double"/>
+    </genEnums>
+    <genClasses ecoreClass="LDP.ecore#//Processus">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference LDP.ecore#//Processus/activites"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference LDP.ecore#//Processus/debut"/>
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference LDP.ecore#//Processus/fin"/>
+    </genClasses>
+    <genClasses image="false" ecoreClass="LDP.ecore#//ElementProcessus">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//ElementProcessus/name"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//ElementProcessus/suivante"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//ElementProcessus/precedente"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//Activite">
+      <genFeatures property="None" children="true" createChild="true" ecoreFeature="ecore:EReference LDP.ecore#//Activite/action"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//Fourche"/>
+    <genClasses ecoreClass="LDP.ecore#//Jonction"/>
+    <genClasses ecoreClass="LDP.ecore#//PseudoEtat">
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//PseudoEtat/reference"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//Debut"/>
+    <genClasses ecoreClass="LDP.ecore#//Fin"/>
+    <genClasses image="false" ecoreClass="LDP.ecore#//Action">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//Action/variableName"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//Initialisation">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//Initialisation/initialValue"/>
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//Initialisation/type"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//Instantiation">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//Instantiation/className"/>
+    </genClasses>
+    <genClasses ecoreClass="LDP.ecore#//AppelMethode">
+      <genFeatures createChild="false" ecoreFeature="ecore:EAttribute LDP.ecore#//AppelMethode/methodName"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//AppelMethode/targetObject"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//AppelMethode/arguments"/>
+      <genFeatures notify="false" createChild="false" propertySortChoices="true" ecoreFeature="ecore:EReference LDP.ecore#//AppelMethode/returnValue"/>
+    </genClasses>
+  </genPackages>
+</genmodel:GenModel>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LDP:Processus
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:LDP="http://LDP/1.0"
+    xsi:schemaLocation="platform:/resource/tp1/metamodels/LDP.ecore ../metamodel/LDP.ecore">
+  <activites
+      name="A"
+      suivante="//@activites.1"/>
+  <activites
+      name="B"
+      suivante="//@activites.2"
+      precedente="//@activites.0"/>
+  <activites
+      name="C"
+      suivante="//@activites.3"
+      precedente="//@activites.1"/>
+  <activites
+      name="D"
+      precedente="//@activites.2"/>
+  <debut reference="//@activites.0"/>
+  <fin reference="//@activites.3"/>
+</LDP:Processus>

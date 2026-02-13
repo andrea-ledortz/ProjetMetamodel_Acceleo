@@ -1,0 +1,50 @@
+[comment encoding = UTF-8 /]
+[module generateProject('http://LDP/1.0')]
+
+[comment Retourne le type Java correspondant au type primitive du modèle /]
+[query public javaType(type : TypePrimitive) : String =
+    if (type = TypePrimitive::Boolean) then 'boolean'
+    else if (type = TypePrimitive::Int) then 'int'
+    else if (type = TypePrimitive::String) then 'String'
+    else if (type = TypePrimitive::Float) then 'float'
+    else if (type = TypePrimitive::Double) then 'double'
+    else 'Object'
+    endif endif endif endif endif
+/]
+[comment Retourne une valeur par défaut pour les initialisations sans valeur /]
+[query public defaultValue(type : TypePrimitive) : String =
+    if (type = TypePrimitive::Boolean) then 'false'
+    else if (type = TypePrimitive::Int) then '0'
+    else if (type = TypePrimitive::String) then '""'
+    else '0.0'
+    endif endif endif
+/]
+
+[query public genArgs(trace : String) : String = 'String[] args' /]
+[template public generateProcessus(aProcessus : Processus)]
+[comment @main /]
+[file ('MainProcess.java', false, 'UTF-8')]
+package generate;
+
+public class MainProcess {
+
+    public static void main([genArgs('')/]) {
+        [for (act : Activite | aProcessus.activites)]
+
+        [for (acc : Action | act.action)][generateAction(acc)/][/for][/for]
+
+    }
+}
+[/file]
+[/template]
+
+[template public generateAction(anAction : Action)]
+[if (anAction.oclIsTypeOf(Initialisation))][let initialisation : Initialisation = anAction.oclAsType(Initialisation)]
+[javaType(initialisation.type)/] [anAction.variableName/][if (not initialisation.initialValue.oclIsUndefined())] = [if (initialisation.type = TypePrimitive::String)]"[initialisation.initialValue/]"
+[else][initialisation.initialValue/][/if][else] [/if];
+[/let][elseif (anAction.oclIsTypeOf(Instantiation))][let inst : Instantiation = anAction.oclAsType(Instantiation)]
+[inst.className/] [anAction.variableName/] = new [inst.className/]();
+[/let][elseif (anAction.oclIsTypeOf(AppelMethode))][let appel : AppelMethode = anAction.oclAsType(AppelMethode)]
+[if (not appel.returnValue.oclIsUndefined())][appel.returnValue.variableName/] = [/if][appel.targetObject.variableName/].[appel.methodName/]([for (arg : Action | appel.arguments) separator(', ')][arg.variableName/][/for]);
+[/let][/if]
+[/template]
